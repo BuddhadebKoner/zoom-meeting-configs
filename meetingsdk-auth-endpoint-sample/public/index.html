@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Join a Zoom Meeting</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px 16px;
+      }
+
+      main {
+        width: min(100%, 720px);
+        margin: 0 auto;
+      }
+
+      form,
+      .queue-card,
+      #meeting-sdk-root {
+        padding: 24px;
+        border: 1px solid #dce3ee;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgb(23 32 51 / 6%);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      .queue-card {
+        margin-bottom: 20px;
+      }
+
+      .queue-controls {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .queue-controls button {
+        justify-self: start;
+        margin-top: 4px;
+      }
+
+      .help-text {
+        color: #536176;
+        line-height: 1.5;
+      }
+
+      label {
+        display: block;
+        margin: 16px 0 6px;
+        font-weight: 600;
+      }
+
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #aeb9ca;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 6px;
+        color: #fff;
+        background: #2563eb;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      #status {
+        min-height: 1.5em;
+      }
+
+      #meeting-sdk-root {
+        min-height: 360px;
+        margin-top: 20px;
+      }
+    </style>
+    <script src="/zoom-sdk/lib/vendor/react.min.js"></script>
+    <script src="/zoom-sdk/lib/vendor/react-dom.min.js"></script>
+    <script src="/zoom-sdk/lib/vendor/redux.min.js"></script>
+    <script src="/zoom-sdk/lib/vendor/redux-thunk.min.js"></script>
+    <script src="/zoom-sdk/lib/vendor/react-redux.min.js"></script>
+    <script src="/zoom-sdk/lib/vendor/lodash.min.js"></script>
+    <script src="/zoom-sdk/component-view.umd.min.js"></script>
+    <script src="/xlsx/xlsx.full.min.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Join a Zoom Meeting</h1>
+      <section class="queue-card" aria-labelledby="spreadsheet-heading">
+        <h2 id="spreadsheet-heading">Join from a spreadsheet</h2>
+        <p class="help-text">
+          Select an Excel file with <code>meetingNumber</code> and <code>userName</code> columns. The
+          <code>password</code> and <code>userEmail</code> columns are optional. Rows are joined one at a time.
+        </p>
+        <label for="spreadsheet-file">Spreadsheet (.xlsx or .xls)</label>
+        <input id="spreadsheet-file" type="file" accept=".xlsx,.xls" />
+        <div id="queue-controls" class="queue-controls" hidden>
+          <label for="queue-user">Choose a user</label>
+          <select id="queue-user"></select>
+          <span id="queue-position" role="status" aria-live="polite"></span>
+          <button id="queue-join-button" type="button">Join selected user</button>
+        </div>
+        <p id="queue-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <form id="join-form">
+        <label for="meeting-number">Meeting ID</label>
+        <input id="meeting-number" name="meetingNumber" autocomplete="off" required />
+
+        <label for="meeting-password">Meeting password</label>
+        <input id="meeting-password" name="password" type="password" autocomplete="off" />
+
+        <label for="user-name">Your name</label>
+        <input id="user-name" name="userName" autocomplete="name" required />
+
+        <label for="user-email">Your email (required for webinars/registration)</label>
+        <input id="user-email" name="userEmail" type="email" autocomplete="email" />
+
+        <button id="join-button" type="submit">Join meeting</button>
+        <button id="leave-button" type="button" hidden>Leave meeting</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="meeting-sdk-root"></div>
+    </main>
+  </body>
+</html>

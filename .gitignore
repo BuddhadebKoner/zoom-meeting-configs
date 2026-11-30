@@ -1,0 +1,35 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Local meeting/user data
+*.xlsx
+*.xls
+*.csv
+!**/*-template.xlsx
+
+# Python environments and generated files
+.venv/
+venv/
+**/.venv/
+**/venv/
+__pycache__/
+*.py[cod]
+
+# Node dependencies and package-manager logs
+node_modules/
+**/node_modules/
+npm-debug.log*
+
+# Runtime output and browser artifacts
+*.log
+# screenshots/
+# **/screenshots/
+playwright-report/
+test-results/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
